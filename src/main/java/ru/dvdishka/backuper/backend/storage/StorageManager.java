@@ -10,6 +10,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -36,7 +37,10 @@ public class StorageManager implements Listener {
     public StorageManager() {
         // Register default local storage that'll be used to create backups
         LocalConfig config = new LocalConfig();
-        LocalStorage storage = new LocalStorage(config.load(config.getDefaultConfig(), "backuper"));
+        // ATDisc: this storage only reads the server's own files, and its log (one line per file touched, never cleaned up) can't be turned off in config.yml
+        ConfigurationSection defaults = config.getDefaultConfig();
+        defaults.set("debug.protocolLogging", false);
+        LocalStorage storage = new LocalStorage(config.load(defaults, "backuper"));
         registerStorage("backuper", storage);
     }
 

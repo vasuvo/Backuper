@@ -67,6 +67,11 @@ public class AdminInfoUtils {
         });
     }
 
+    /** ATDisc: the author's version our build is based on, so the update notice only appears for a new version of theirs. */
+    static String authorVersion(String version) {
+        return version.replaceFirst("-atdisc\\.\\d+$", "");
+    }
+
     /***
      * May lock down the thread so don't call it in the main thread
      */
@@ -87,7 +92,7 @@ public class AdminInfoUtils {
             }
             in.close();
 
-            return response.toString().equals(Utils.getProperty("version"));
+            return response.toString().equals(authorVersion(Utils.getProperty("version")));
         } catch (Exception e) {
             Backuper.getInstance().getLogManager().warn("Failed to check the Backuper updates!");
             Backuper.getInstance().getLogManager().warn(e);
