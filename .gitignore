@@ -118,3 +118,6 @@ run/
 Dockerfile
 Makefile
 /test/
+
+# ATDisc
+build/
